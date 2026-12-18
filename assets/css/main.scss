@@ -34,20 +34,22 @@
 
     "layout/page",
     "layout/archive",
-    "layout/sidebar"
-      .author__avatar img {
-     width: 160px;
-     height: 160px;
-     aspect-ratio: 1 / 1;
-      object-fit: cover;        /* crops instead of squashing */
-     object-position: center top;  /* keeps your face; use center if needed */
-     border-radius: 50%;
-   }
+    "layout/sidebar";
 
-   @media (max-width: 1024px) {
-     .author__avatar img {
-       width: 110px;
-       height: 110px;
+/* Circular profile photo */
+.author__avatar img {
+  width: 160px;
+  height: 160px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;            /* crops instead of squashing */
+  object-position: center top;  /* keeps your face; use center if needed */
+  border-radius: 50%;
+}
+
+@media (max-width: 1024px) {
+  .author__avatar img {
+    width: 110px;
+    height: 110px;
   }
 }
 ;
