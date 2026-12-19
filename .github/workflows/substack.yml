@@ -1,10 +1,11 @@
 name: Sync Substack
 on:
   schedule:
-    - cron: "0 3 * * *"     # daily
-  workflow_dispatch:         # manual "Run workflow" button
+    - cron: "0 3 * * *"
+  workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -15,8 +16,15 @@ jobs:
           python-version: "3.12"
       - run: pip install feedparser
       - run: python scripts/sync_substack.py
-      - run: |
+      - name: Commit and trigger site build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add _posts
-          git diff --staged --quiet || (git commit -m "Sync Substack posts" && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "Sync Substack posts"
+            git push
+            gh workflow run jekyll.yml --ref master
+          fi
